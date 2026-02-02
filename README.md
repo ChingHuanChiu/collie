@@ -211,9 +211,13 @@ Collie supports multiple ML frameworks through its flexible optional dependency 
 
 ## Roadmap
 
+### Core Features
+- [ ] **Pipeline Checkpoint & Resume** - Save intermediate results and resume from failure points
+
+### Framework Support
 - [ ] TensorFlow/Keras support
 - [ ] Model monitoring and drift detection
-- [ ] Integrate an LLM training/fine-tuning framework
+
 
 ## License
 

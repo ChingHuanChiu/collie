@@ -9,6 +9,7 @@ recursive-include collie py.typed
 recursive-exclude tests *
 recursive-exclude example *
 recursive-exclude deploy *
+recursive-exclude collie/helper *
 recursive-exclude __pycache__ *
 recursive-exclude *.pyc
 recursive-exclude *.pyo

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "collie-mlops"
-version = "0.1.1b0"
+version = "0.1.2b0"
 description = "A Lightweight MLOps Framework for Machine Learning Workflows"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -41,19 +41,71 @@ classifiers = [
     "Typing :: Typed"
 ]
 
-# Core dependencies - includes all ML frameworks
+# Minimal core dependencies - only MLflow orchestration
 dependencies = [
     "mlflow>=2.0.0",
     "pydantic>=2.0.0",
     "pandas>=1.3.0",
     "numpy>=1.20.0,<2.0.0",
+]
+
+# Optional dependencies based on actual imports in model_flavors.py
+[project.optional-dependencies]
+# Individual ML frameworks (single package install)
+sklearn = [
     "scikit-learn>=1.0.0",
+]
+
+xgboost = [
     "xgboost>=1.5.0",
+]
+
+lightgbm = [
+    "lightgbm>=3.0.0",
+]
+
+# PyTorch + Transformers (they use the same torch backend)
+pytorch = [
     "torch>=1.9.0",
     "pytorch-lightning>=2.0.0",
-    "lightgbm>=3.0.0",
     "transformers>=4.0.0",
     "sentence-transformers>=2.0.0",
+]
+
+# Scenario-based bundles
+# Traditional tabular ML (sklearn + boosting)
+tabular = [
+    "scikit-learn>=1.0.0",
+    "xgboost>=1.5.0",
+    "lightgbm>=3.0.0",
+]
+
+# Deep learning (PyTorch ecosystem)
+deep-learning = [
+    "torch>=1.9.0",
+    "pytorch-lightning>=2.0.0",
+    "transformers>=4.0.0",
+    "sentence-transformers>=2.0.0",
+]
+
+# Complete install (all frameworks)
+all = [
+    "scikit-learn>=1.0.0",
+    "xgboost>=1.5.0",
+    "lightgbm>=3.0.0",
+    "torch>=1.9.0",
+    "pytorch-lightning>=2.0.0",
+    "transformers>=4.0.0",
+    "sentence-transformers>=2.0.0",
+]
+
+# Development dependencies
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=3.0.0",
+    "black>=22.0.0",
+    "mypy>=0.990",
+    "ruff>=0.0.260",
 ]
 
 [project.urls]
@@ -74,7 +126,7 @@ include-package-data = true
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["collie*"]
-exclude = ["tests*", "example*", "deploy*", "docs*", "*.tests", "*.tests.*"]
+exclude = ["tests*", "example*", "deploy*", "docs*", "collie.helper*", "*.tests", "*.tests.*"]
 
 [tool.setuptools.package-data]
 collie = ["py.typed"]

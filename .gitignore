@@ -35,7 +35,13 @@ test.ipynb
 *.db
 mlruns/
 
+# Keep example notebooks but ignore generated files
+example/**/*.db
+example/**/mlruns/
+!example/**/*.ipynb
+!example/**/*.py
+!example/**/README.md
 
-example/
 deployment_manual/*
 requirements.txt
+collie/helper/

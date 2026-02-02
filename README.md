@@ -36,16 +36,42 @@ Collie follows an event-driven architecture with the following core components:
 
 ### Installation
 
+#### Basic Installation (Core Framework Only)
 ```bash
 pip install collie-mlops
 ```
 
-This will install Collie with all supported ML frameworks including:
-- scikit-learn
-- PyTorch
-- XGBoost
-- LightGBM
-- Transformers (with Sentence Transformers)
+This installs the core MLOps orchestration framework with MLflow integration (~100MB).
+
+#### Install with ML Frameworks
+
+Choose the installation that fits your needs:
+
+**For Traditional ML (Tabular Data)**
+```bash
+# Individual frameworks
+pip install collie-mlops[sklearn]      # scikit-learn support
+pip install collie-mlops[xgboost]      # XGBoost support
+pip install collie-mlops[lightgbm]     # LightGBM support
+
+# Or install all tabular ML frameworks (~250MB)
+pip install collie-mlops[tabular]
+```
+
+**For Deep Learning**
+```bash
+# PyTorch ecosystem (includes Transformers for NLP/Vision) (~3GB)
+pip install collie-mlops[pytorch]
+
+# Or use the alias
+pip install collie-mlops[deep-learning]
+```
+
+**For Complete Installation**
+```bash
+# All frameworks (~3.5GB)
+pip install collie-mlops[all]
+```
 
 ### Prerequisites
 
@@ -114,6 +140,32 @@ class CustomPusher(Pusher):
         return Event(payload=PusherPayload(model_uri=model_uri))
 ```
 
+### Orchestrator
+Coordinates the execution of all components in the pipeline.
+
+```python
+from collie import Orchestrator
+
+# Create orchestrator with all components
+orchestrator = Orchestrator(
+    components=[
+        CustomTransformer(),
+        CustomTuner(),
+        CustomTrainer(),
+        CustomEvaluator(),
+        CustomPusher()
+    ],
+    tracking_uri="http://localhost:5000",
+    experiment_name="my_experiment",
+    registered_model_name="my_model",
+    mlflow_tags={"project": "my_project"},
+    description="My ML Pipeline"
+)
+
+# Run the entire pipeline
+orchestrator.run()
+```
+
 ## Configuration
 
 ### MLflow Setup
@@ -130,13 +182,27 @@ mlflow server \
 
 ## Supported Frameworks
 
-Collie supports multiple ML frameworks through its model flavor system currently:
+Collie supports multiple ML frameworks through its flexible optional dependency system:
 
--  **PyTorch** 
--  **scikit-learn**
--  **XGBoost** 
--  **LightGBM**
--  **Transformers**
+### Available Frameworks
+-  **scikit-learn** - Traditional ML algorithms
+-  **XGBoost** - Gradient boosting for tabular data
+-  **LightGBM** - Fast gradient boosting framework  
+-  **PyTorch** - Deep learning framework
+-  **PyTorch Lightning** - High-level PyTorch wrapper
+-  **Transformers** - Hugging Face transformers for NLP
+-  **Sentence Transformers** - Sentence embeddings
+
+### Installation Options
+
+| Use Case | Command | Size | Frameworks Included |
+|----------|---------|------|---------------------|
+| **Core Only** | `pip install collie-mlops` | ~100MB | MLflow orchestration only |
+| **Tabular ML** | `pip install collie-mlops[tabular]` | ~250MB | sklearn, XGBoost, LightGBM |
+| **Deep Learning** | `pip install collie-mlops[pytorch]` | ~3GB | PyTorch, Lightning, Transformers |
+| **Complete** | `pip install collie-mlops[all]` | ~3.5GB | All frameworks |
+
+> **Note**: Install only what you need to keep your environment lightweight!
 
 
 ## Documentation
@@ -145,9 +211,13 @@ Collie supports multiple ML frameworks through its model flavor system currently
 
 ## Roadmap
 
+### Core Features
+- [ ] **Pipeline Checkpoint & Resume** - Save intermediate results and resume from failure points
+
+### Framework Support
 - [ ] TensorFlow/Keras support
 - [ ] Model monitoring and drift detection
-- [ ] Integrate an LLM training/fine-tuning framework
+
 
 ## License
 

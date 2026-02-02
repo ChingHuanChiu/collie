@@ -15,12 +15,58 @@ Prerequisites
 Install Collie
 ~~~~~~~~~~~~~~
 
+**Basic Installation (Core Framework Only)**
+
 .. code-block:: bash
 
    pip install collie-mlops
 
-This will install Collie with all supported ML frameworks including scikit-learn, PyTorch, 
-XGBoost, LightGBM, and Transformers.
+This installs the core MLOps orchestration framework (~100MB).
+
+**Install with ML Frameworks**
+
+Choose the installation that fits your needs:
+
+*For Traditional ML (Tabular Data)*
+
+.. code-block:: bash
+
+   # Individual frameworks
+   pip install collie-mlops[sklearn]      # scikit-learn
+   pip install collie-mlops[xgboost]      # XGBoost
+   pip install collie-mlops[lightgbm]     # LightGBM
+   
+   # Or install all tabular ML frameworks (~250MB)
+   pip install collie-mlops[tabular]
+
+*For Deep Learning*
+
+.. code-block:: bash
+
+   # PyTorch ecosystem (includes Transformers) (~3GB)
+   pip install collie-mlops[pytorch]
+   
+   # Or use the alias
+   pip install collie-mlops[deep-learning]
+
+*For Complete Installation*
+
+.. code-block:: bash
+
+   # All frameworks (~3.5GB)
+   pip install collie-mlops[all]
+
+*For Development*
+
+.. code-block:: bash
+
+   # All frameworks + dev tools
+   pip install collie-mlops[dev,all]
+
+.. note::
+   Install only what you need to keep your environment lightweight!
+   The core framework works independently and you can add specific
+   ML frameworks as needed.
 
 Setting Up MLflow
 ~~~~~~~~~~~~~~~~~

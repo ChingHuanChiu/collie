@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Getting Started &mdash; Collie 0.1.0-beta documentation</title>
+  <title>Getting Started &mdash; Collie 0.1.2b0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css" />
 
@@ -106,11 +106,47 @@
 </div>
 <div class="section" id="install-collie">
 <h3>Install Collie<a class="headerlink" href="#install-collie" title="Permalink to this heading"></a></h3>
+<p><strong>Basic Installation (Core Framework Only)</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>collie-mlops
 </pre></div>
 </div>
-<p>This will install Collie with all supported ML frameworks including scikit-learn, PyTorch,
-XGBoost, LightGBM, and Transformers.</p>
+<p>This installs the core MLOps orchestration framework (~100MB).</p>
+<p><strong>Install with ML Frameworks</strong></p>
+<p>Choose the installation that fits your needs:</p>
+<p><em>For Traditional ML (Tabular Data)</em></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Individual frameworks</span>
+pip<span class="w"> </span>install<span class="w"> </span>collie-mlops<span class="o">[</span>sklearn<span class="o">]</span><span class="w">      </span><span class="c1"># scikit-learn</span>
+pip<span class="w"> </span>install<span class="w"> </span>collie-mlops<span class="o">[</span>xgboost<span class="o">]</span><span class="w">      </span><span class="c1"># XGBoost</span>
+pip<span class="w"> </span>install<span class="w"> </span>collie-mlops<span class="o">[</span>lightgbm<span class="o">]</span><span class="w">     </span><span class="c1"># LightGBM</span>
+
+<span class="c1"># Or install all tabular ML frameworks (~250MB)</span>
+pip<span class="w"> </span>install<span class="w"> </span>collie-mlops<span class="o">[</span>tabular<span class="o">]</span>
+</pre></div>
+</div>
+<p><em>For Deep Learning</em></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># PyTorch ecosystem (includes Transformers) (~3GB)</span>
+pip<span class="w"> </span>install<span class="w"> </span>collie-mlops<span class="o">[</span>pytorch<span class="o">]</span>
+
+<span class="c1"># Or use the alias</span>
+pip<span class="w"> </span>install<span class="w"> </span>collie-mlops<span class="o">[</span>deep-learning<span class="o">]</span>
+</pre></div>
+</div>
+<p><em>For Complete Installation</em></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># All frameworks (~3.5GB)</span>
+pip<span class="w"> </span>install<span class="w"> </span>collie-mlops<span class="o">[</span>all<span class="o">]</span>
+</pre></div>
+</div>
+<p><em>For Development</em></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># All frameworks + dev tools</span>
+pip<span class="w"> </span>install<span class="w"> </span>collie-mlops<span class="o">[</span>dev,all<span class="o">]</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Install only what you need to keep your environment lightweight!
+The core framework works independently and you can add specific
+ML frameworks as needed.</p>
+</div>
 </div>
 <div class="section" id="setting-up-mlflow">
 <h3>Setting Up MLflow<a class="headerlink" href="#setting-up-mlflow" title="Permalink to this heading"></a></h3>

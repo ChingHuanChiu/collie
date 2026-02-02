@@ -212,7 +212,7 @@ class _MLflowModelManager:
     def get_latest_version(
         self,
         model_name: str,
-        stages
+        stages: List[str]
     ) -> Optional[str]:
        
         """
@@ -275,6 +275,8 @@ class MLFlowComponentABC(ABC):
     def model_manager(self) -> Optional[_MLflowModelManager]:
 
         if self._model_manager is None:
+            if self._mlflow_config is None:
+                raise MLflowConfigurationError("MLflow config not set")
             mlflow_client = self._mlflow_config.mlflow_client
             self._model_manager = _MLflowModelManager(mlflow_client)
         return self._model_manager
@@ -310,10 +312,11 @@ class MLFlowComponentABC(ABC):
     
     def load_model(
         self, 
-        name: Optional[str] = None
+        flavor: ModelFlavor,
+        model_uri: Optional[str] = None
     ) -> Any:
        
-        return self.model_manager.load_model(name)
+        return self.model_manager.load_model(flavor, model_uri)
     
     def load_latest_model(
             self, 
@@ -355,7 +358,7 @@ class MLFlowComponentABC(ABC):
         self, 
         model_name: str, 
         stages: List[Literal["None", "Staging", "Production", "Archived"]]
-    ) -> int:
+    ) -> Optional[str]:
         
         return self.model_manager.get_latest_version(model_name, stages)
 
@@ -392,6 +395,9 @@ class MLFlowComponentABC(ABC):
             return None
         try:
             experiment = self.mlflow.get_experiment_by_name(experiment_name)
+            if experiment is None:
+                logger.warning(f"Experiment '{experiment_name}' not found")
+                return None
             if return_id:
                 return experiment.experiment_id
             else:
